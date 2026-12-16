@@ -1,0 +1,34 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local logs, session traces & audio captures (never commit)
+logs/
+runs/
+*.log
+*.jsonl
+*.wav
+
+# Secrets, local environment files & user config (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+config.json
+config.toml
+routines.json
+memory.txt
+app-notes.json
+secrets.*
+*.tmp

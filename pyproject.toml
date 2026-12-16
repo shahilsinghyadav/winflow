@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winflow"
+version = "0.1.0"
+description = "Winflow — Native Windows voice-and-screen computer-use desktop assistant"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.7.0",
+    "comtypes>=1.4.8",
+    "sounddevice>=0.5.0",
+    "pywin32>=308; sys_platform == 'win32'",
+    "websockets>=15.0.0",
+    "httpx>=0.28.0",
+    "pillow>=11.0.0",
+    "mss>=10.0.0",
+    "numpy>=2.0.0",
+    "mcp>=1.26.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.8.0",
+    "uvicorn>=0.34.0",
+    "starlette>=0.46.0",
+    "sse-starlette>=2.2.0",
+    "click>=8.1.0",
+    "cryptography>=44.0.0",
+    "jsonschema>=4.23.0",
+    "pyjwt>=2.10.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.20",
+    "anyio>=4.8.0",
+    "python-socks>=2.6.0",
+    "msgpack>=1.1.0",
+]
+
+[project.optional-dependencies]
+local-stt = [
+    "onnx-asr>=0.13.0; python_version >= '3.12' and python_version < '3.14'",
+    "onnxruntime>=1.23.0; python_version >= '3.12' and python_version < '3.14'",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+winflow = "winflow.app:main"
+winflow-cli = "winflow.cli:main"
+winflow-fixture = "winflow.testing.fixture_app:main"
+freefall = "freefall.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+freefall = ["tested_models.json", "update_keys.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
