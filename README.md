@@ -3,7 +3,7 @@
 **Winflow** is a native Windows voice-and-screen computer-use desktop assistant. Speak or type what you want done — Winflow watches your screen, navigates apps through Windows UI Automation (`UIA`) or real OS input (`SendInput`), draws live highlights and answer cards on a transparent multi-monitor overlay, and replies aloud using offline Windows SAPI5 voices, Google AI Studio Gemini TTS, or OpenAI TTS.
 
 <p align="center">
-  <img src="docs/images/siri-overlay.png" alt="Winflow top-center Siri waveform overlay, visual UI callout, and floating Answer Card" width="900" />
+  <img src="docs/images/aurora-overlay.png" alt="Winflow top-center voice waveform overlay, UI element highlight, and floating Answer Card" width="900" />
 </p>
 
 ---
@@ -12,7 +12,7 @@
 - **4 Operating Modes**: `Dry-run`, `Background` (UIA without stealing mouse/focus), `Drive` (full foreground mouse & keyboard + always-on voice queue), and `Guide` (read-only visual guidance & floating answer cards).
 - **Always-On Drive Voice & Request Queue**: Keeps the microphone continuously open in **Drive** mode, ignores Winflow's own spoken replies (speaker-echo guard), and transcribes & combines any requests spoken mid-task (`"request 1; request 2"`) into one ordered execution batch as soon as the active task finishes.
 - **Live Streaming Mode**: Optional real-time audio + 1 fps screen WebSocket streaming (`Gemini Live` / `OpenAI Realtime`) for hands-free back-and-forth conversation.
-- **Siri-Style Overlay & Companion**: Top-center purple-blue-pink waveform capsule + screen perimeter aurora glow when listening or responding, glowing step callouts, and copyable Markdown **Answer Cards**.
+- **Aurora Voice Overlay & Companion**: Top-center purple-blue-pink waveform capsule with an animated screen-edge aurora glow while listening or responding, visual step callouts, and copyable Markdown **Answer Cards**.
 - **Privacy & Safety First**: API keys are stored in **Windows Credential Manager** (never in Git or plain text), `IsPassword` fields are masked, and Private Mode locks capture and actions to a single app.
 
 ---
@@ -98,7 +98,7 @@ Switch modes anytime from the segmented bar inside the tray popover:
 | **Background** | Acts inside compliant desktop windows using Windows UI Automation (`Invoke` / `Value` / `Focus`) and `PostMessage` **without** moving your mouse cursor or stealing focus. System hotkeys like `Win` or `Alt+Tab` are blocked here. | Light background automation while you continue working. |
 | **Drive** | Uses real OS mouse & keyboard (`SendInput`), activates apps cleanly, clicks buttons, drags/scrolls, and presses any keyboard shortcut (`Ctrl+L`, `Ctrl+T`, `Win`, etc.). Automatically turns on **always-on listening + request queue combining**. | Full hands-free workflows across Chrome, web apps, Explorer, and Office apps. |
 | **Guide** | Strictly read-only (`guide` enforced on the client). Answers questions, highlights UI elements with glowing boxes/arrows, and displays copyable **Answer Cards**. | Walkthroughs, UI help, and on-screen Q&A. |
-| **Live** | Click **Live** in the popover to stream mic audio + ~1 fps screen frames continuously over Gemini Live / OpenAI Realtime for low-latency conversation + actions. *(Disabled when offline local STT is active.)* | Conversational real-time Jarvis experience. |
+| **Live** | Click **Live** in the popover to stream mic audio + ~1 fps screen frames continuously over Gemini Live / OpenAI Realtime for low-latency conversation + actions. *(Disabled when offline local STT is active.)* | Real-time conversational desktop assistant. |
 
 ### 3. Hands-Free Drive Mode (Always-On Mic + Queue Combining)
 When **Drive** mode is active (with Safety consent enabled):
@@ -138,7 +138,7 @@ winflow/
 │   │   ├── credentials.py       # Windows Credential Manager (CredReadW/CredWriteW) + scrubbing
 │   │   ├── audio/               # 24 kHz WASAPI MicRecorder + EnergyVAD, SAPI5/Gemini/OpenAI TTS
 │   │   ├── brain/               # BrainSupervisor Job Object manager, WebSocket client, SessionController
-│   │   ├── ui/                  # Multi-monitor overlay (Siri wave & answer cards), popover, settings, tray
+│   │   ├── ui/                  # Multi-monitor overlay (voice wave & answer cards), popover, settings, tray
 │   │   └── win32/               # Capture, DPI scaling, SendInput, UIA, hooks, app launcher
 │   └── freefall/                # Bundled local computer-use runtime server & model adapters
 └── tests/                       # Pytest suite covering Win32 backends, protocol, UI, config, and queueing
