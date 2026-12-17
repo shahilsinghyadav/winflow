@@ -2,6 +2,10 @@
 
 **Winflow** is a native Windows voice-and-screen computer-use desktop assistant. Speak or type what you want done — Winflow watches your screen, navigates apps through Windows UI Automation (`UIA`) or real OS input (`SendInput`), draws live highlights and answer cards on a transparent multi-monitor overlay, and replies aloud using offline Windows SAPI5 voices, Google AI Studio Gemini TTS, or OpenAI TTS.
 
+<p align="center">
+  <img src="docs/images/siri-overlay.png" alt="Winflow top-center Siri waveform overlay, visual UI callout, and floating Answer Card" width="900" />
+</p>
+
 ---
 
 ## Features at a Glance
@@ -65,6 +69,10 @@ On first launch, the onboarding wizard guides you through setup (or open **Tray 
    - **Spoken Replies (TTS)**: Choose **Windows System Voice (Offline SAPI5)** (free & instant), **Google AI Studio Gemini TTS** (`gemini-2.5-flash-preview-tts`), or **OpenAI Streaming Voice** (`gpt-4o-mini-tts`).
 3. **Safety Tab**: Enable **Allow Drive mode (real mouse & keyboard via SendInput)** if you want Winflow to control apps across your desktop with real clicks and shortcuts.
 
+<p align="center">
+  <img src="docs/images/settings-voice.png" alt="Winflow Settings Voice configuration panel showing STT backends, SAPI5/cloud TTS, and Continuous Jarvis listening" width="760" />
+</p>
+
 ---
 
 ## How to Use Winflow
@@ -76,6 +84,10 @@ On first launch, the onboarding wizard guides you through setup (or open **Tray 
   - *"Open Notepad and draft a quick meeting summary"*
   - *"In Settings, point out where Bluetooth devices are"* *(great in **Guide** mode)*
   - *"Scroll down"* / *"Stop"*
+
+<p align="center">
+  <img src="docs/images/popover-drive.png" alt="Winflow Tray Popover in Drive mode with active Mic, task progress card, queued requests, and mode switcher" width="440" />
+</p>
 
 ### 2. Choose an Operating Mode
 Switch modes anytime from the segmented bar inside the tray popover:
@@ -117,6 +129,7 @@ winflow/
 ├── pyproject.toml               # Dependencies, scripts (winflow, winflow-cli), pytest config
 ├── LICENSE                      # MIT License
 ├── THIRD_PARTY_NOTICES.md       # Upstream MIT notice
+├── docs/images/                 # README UI showcase & settings screenshots
 ├── src/
 │   ├── winflow/
 │   │   ├── app.py               # Application lifecycle, tray & session wiring
